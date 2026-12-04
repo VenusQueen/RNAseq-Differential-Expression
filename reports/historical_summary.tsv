@@ -1,0 +1,16 @@
+metric	value
+libraries	20
+fastq_files	40
+biological_replicates_per_group	5
+exposure_hours	24
+unique_mapping_min_percent	91.74
+unique_mapping_max_percent	92.89
+reverse_strand_fraction_min_percent	98.7
+reverse_strand_fraction_max_percent	98.9
+count_matrix_genes	46926
+genes_with_adjusted_p	15425
+interaction_fdr_lt_0.05	4729
+go_annotated_significant_genes	2723
+go_annotated_background_genes	8122
+go_terms_tested	1993
+go_terms_fdr_lt_0.05	231
