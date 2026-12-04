@@ -1,0 +1,18 @@
+source("R/design.R")
+source("R/enrichment.R")
+meta <- expand.grid(genotype=c("N2","mutant"),exposure=c("OP50","PA14"),replicate=1:2,stringsAsFactors=FALSE)
+meta$sample <- paste0("s",seq_len(nrow(meta)))
+m <- validate_design(meta)
+stopifnot(identical(levels(m$genotype),c("N2","mutant")),identical(levels(m$exposure),c("OP50","PA14")))
+f <- tempfile()
+writeLines(c("N_unmapped\t0\t0\t0","N_multimapping\t0\t0\t0","N_noFeature\t0\t0\t0","N_ambiguous\t0\t0\t0","g1\t10\t2\t8","g2\t20\t3\t17"),f)
+stopifnot(identical(read_star(f),c(g1=8,g2=17)))
+m$counts_file <- f
+stopifnot(identical(dim(count_matrix(m)),c(2L,8L)))
+stopifnot(identical(colnames(count_matrix(m)),m$sample))
+unlink(f)
+map <- data.frame(term=c(rep("A",4),rep("B",6)),gene=paste0("g",1:10))
+res <- overrepresentation(map,paste0("g",1:10),paste0("g",1:3),min_size=1,max_size=10)
+a <- res[res$term=="A",]
+stopifnot(a$observed==3,abs(a$expected-1.2)<1e-12,abs(a$pvalue-phyper(2,4,6,3,lower.tail=FALSE))<1e-12,all(res$padj>=res$pvalue))
+cat("Design, STAR import and enrichment assertions passed\n")
