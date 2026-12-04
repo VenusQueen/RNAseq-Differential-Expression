@@ -1,0 +1,7 @@
+data/
+results/
+*.bam
+*.fastq.gz
+*.rds
+.Rhistory
+.RData
