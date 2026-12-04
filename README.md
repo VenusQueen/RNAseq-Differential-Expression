@@ -65,7 +65,7 @@ The script writes interaction and significant-gene tables, a summary, MA plot an
 
 ## Validation and limitations
 
-The historical results are documented in reports/ as transcribed summaries. They have not been independently reproduced from reads. Automated validation covers manifest design, synthetic STAR import and analytical hypergeometric calculations, not the full DESeq2 fit or biological conclusions. The portable workflow is a new implementation; no full real-data rerun or dependency lockfile is available.
+The historical results are documented in reports/ as transcribed summaries. They have not been independently reproduced from reads. Automated validation covers manifest design, synthetic STAR import and analytical hypergeometric calculations, not the full DESeq2 fit or biological conclusions. All helper assertions passed in [GitHub Actions run 47273231542](https://github.com/VenusQueen/RNAseq-Differential-Expression/actions/runs/47273231542). The portable workflow is a new implementation; no full real-data rerun or dependency lockfile is available.
 
 References: [DESeq2](https://bioconductor.org/packages/DESeq2/), [STAR](https://github.com/alexdobin/STAR), [GEO GSE122544](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE122544).
 
