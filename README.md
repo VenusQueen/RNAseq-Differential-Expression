@@ -19,6 +19,33 @@ This portfolio documents the recorded results of BIOI611 Homework 4 using public
 
 Twenty whole-animal libraries, paired-end sequencing, 24-hour exposure as recorded in deposited metadata.
 
+## Final collaborative course analysis — November 2026
+
+**Comparative Analysis of PA14 Infection Responses in Wild-Type and NPR-8 Mutant C. elegans**  
+BIOI611 group project, University of Maryland: Tasnim Ansari, Deborah Effiong, and Shinko Soma.
+
+The final group report used the same public GEO dataset and 2 × 2 design described above. It documents preprocessing with FastQC, MultiQC and Trim Galore; STAR alignment to WBcel235; RSeQC coverage analysis; DESeq2 interaction modeling; and DAVID GO/KEGG enrichment.
+
+| Final group report metric | Reported value |
+|---|---:|
+| Libraries (five replicates per condition) | 20 |
+| STAR uniquely mapped reads | 95.96–97.01% |
+| PCA variance, infection-associated PC1 | 96% |
+| Significant genotype-by-infection interactions (adjusted p < 0.05) | 4,807 |
+| Positive / negative interactions | 2,238 / 2,569 |
+| Top example, WBGene00019978: interaction log2 fold change | -1.43 |
+| Top example: adjusted p-value | 7.32e-31 |
+
+In the selected negative-interaction innate immune gene set, 133 of 141 genes increased in both genotypes but showed smaller induction in the mutant. All 64 selected positive-interaction spliceosome-associated genes decreased significantly in both genotypes, with smaller decreases in the mutant. These are relative responses to genotype-specific baselines, not evidence of altered splice isoforms or direct measures of host survival.
+
+### Neuroimmunology context
+
+The source study by [Sellegounder et al. (2019), Science Advances](https://doi.org/10.1126/sciadv.aaw4717) identified neuronal GPCR NPR-8 as a regulator of pathogen defense through cuticular collagen expression. The course reanalysis therefore addresses a neuroimmune signaling question using whole-animal transcriptomics. It does not directly measure neuronal activity, cell-specific expression, neural circuitry, or human brain function.
+
+### Provenance and scope
+
+The earlier historical analysis below and the final collaborative report are distinct documented results. Their mapping rates, interaction counts and enrichment procedures differ; the cause of those differences has not been independently reconciled. The final values above are report-derived, not independently reproduced by this repository's supplementary implementation. The original group submission, notebooks, figures and count matrices are not redistributed here.
+
 ## Historical quality control and alignment
 
 FastQC reported 45–46% GC across 40 FASTQ files; all passed adapter-content checks. Five R1 files failed per-base quality at base 1 only; all R2 files passed. Duplication flags were present in all 40 files and alone do not establish technical duplication. All 20 libraries were retained. STAR unique mapping ranged from 91.74% to 92.89%. Column 4 comprised 98.7–98.9% of counts summed across the two strand-specific columns; the historical analysis used reverse-stranded counts. The resulting matrix contained 46,926 genes and 20 libraries. Exact alignment parameters and reference release require recovery from original files.
