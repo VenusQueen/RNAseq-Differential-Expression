@@ -44,7 +44,7 @@ The source study by [Sellegounder et al. (2019), Science Advances](https://doi.o
 
 ### Provenance and scope
 
-The earlier historical analysis below and the final collaborative report are distinct documented results. Their mapping rates, interaction counts and enrichment procedures differ; the cause of those differences has not been independently reconciled. The final values above are report-derived, not independently reproduced by this repository's supplementary implementation. The original group submission, notebooks, figures and count matrices are not redistributed here.
+The earlier historical analysis below and the final collaborative report are distinct documented results. Their mapping rates, interaction counts and enrichment procedures differ; the cause of those differences has not been independently reconciled. The final values above are report-derived, not independently reproduced by this repository's supplementary implementation. The final group submission is now documented through the [report text](coursework/final-project-report.txt) and [presentation transcript](coursework/final-presentation-transcript.txt), with all three contributors credited. These are text extractions; original Office files, embedded figures, notebooks and count matrices are not yet present in this repository. The supplementary R implementation below is separate from the original submitted notebooks.
 
 ## Historical quality control and alignment
 
