@@ -44,7 +44,17 @@ The source study by [Sellegounder et al. (2019), Science Advances](https://doi.o
 
 ### Provenance and scope
 
-The earlier historical analysis below and the final collaborative report are distinct documented results. Their mapping rates, interaction counts and enrichment procedures differ; the cause of those differences has not been independently reconciled. The final values above are report-derived, not independently reproduced by this repository's supplementary implementation. The final group submission is now documented through the [report text](coursework/final-project-report.txt) and [presentation transcript](coursework/final-presentation-transcript.txt), with all three contributors credited. These are text extractions; original Office files, embedded figures, notebooks and count matrices are not yet present in this repository. The supplementary R implementation below is separate from the original submitted notebooks.
+The earlier historical analysis below and the final collaborative report are distinct documented results. Their mapping rates, interaction counts and enrichment procedures differ; the cause of those differences has not been independently reconciled. The final values above are report-derived, not independently reproduced by this repository's supplementary implementation. ### Course project archive
+
+| Artifact | Provenance |
+| --- | --- |
+| [Final report (Word)](coursework/BIOI611_Final_Report.docx) | Original November 30 submitted attachment |
+| [Final presentation (PowerPoint)](coursework/BIOI611_Final_Presentation.pptx) | Original November 30 submitted attachment, including figures |
+| [Zaratan preprocessing and QC notebook](coursework/notebooks/01_zaratan_workflow.ipynb) | Public archival copy of December 7 emailed notebook |
+| [R differential expression and enrichment notebook](coursework/notebooks/02_R_analysis.ipynb) | Public archival copy of December 7 emailed notebook |
+| [Report text](coursework/final-project-report.txt) and [presentation transcript](coursework/final-presentation-transcript.txt) | Text extractions of November 30 submission |
+
+All three collaborators are credited. The public notebook copies remove saved outputs, account identifiers and private paths; source cells and analysis logic are retained apart from these redactions. Configure local input files, software and HPC paths before running. Raw reads, original count matrices and standalone final result tables are not included. No new full pipeline execution or numerical reproduction is claimed. The supplementary R implementation below remains separate from these archival notebooks.
 
 ## Historical quality control and alignment
 
