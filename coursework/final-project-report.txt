@@ -1,0 +1,99 @@
+BIOI611 final collaborative project — Tasnim Ansari, Deborah Effiong, Shinko Soma
+Text extraction from the November 30, 2026 submitted file. Figures and original formatting are not included. This is not an executable notebook.
+
+BIOI611 Final Project                                      Tasnim Ansari, Deborah Effiong, Shinko Soma
+
+  Comparative Analysis of PA14 Infection Responses in Wild-Type and NPR-8 Mutant C. elegans
+
+Introduction
+
+The dataset was obtained from an NCBI Gene Expression Omnibus (GEO) study under accession number
+GSE122544. The study analyzes how NPR-8, a G-protein coupled receptor, regulates the response of
+C.Elegans to bacterial infection. Two strains were observed: the wild-type N2 strain carrying a normally
+functioning NPR-8 gene, and the `npr-8(ok1439)` null mutants with a non-functioning NPR-8 gene.
+
+The study followed a 2 x 2 experimental design where each strain was put under two conditions. For each
+strain, the control group was fed with standard food bacterium E.coli OP50 until young adulthood, while
+the experimental group was infected with human opportunistic pathogen Pseudomonas aeruginosa PA14
+for 24 hours before collection.
+
+The goal of this analysis was to determine whether the loss of the NPR-8 gene alters transcriptional
+response to PA14 infection in the wild-type vs mutant strain of C.Elegans. Differences in gene expression
+between the wild-type and mutant strains after infection were examined to understand the role of NPR-8
+in the bacterial defense pathway.
+
+Methods
+
+Preprocessing and Quality Control:The quality of raw reads were assessed using FastQC and MultiQC
+then trimmed using Trim Galore to remove adapters and low quality reads. Post-trimmed reads were
+assessed again using FastQC and MultiQC.
+
+Alignment and Gene Counting: Paired-end reads were aligned to the WBcel235 reference genome using
+STAR and indexed. The alignment was assessed using MultiQC.
+
+Coverage Analysis: Coverage distributions from the 5′ to the 3′ ends of the annotated transcripts were
+examined using RSeQC.
+
+Identifying Differentially Expressed Genes: Differential gene expression analysis was conducted using
+DESeq2 in R to determine genes that are associated with NPR-8 function and bacterial infection. MA
+plots, dispersion plots, volcano plots and heatmaps were used to visualize these genes.
+
+Functional Enrichment Analysis: DAVID (Database for Annotation, Visualization and Integrated
+Discovery) was used to understand the overrepresentation of Gene Ontology (GO) terms and KEGG
+pathways as well as understanding specific gene functions.
+
+Key Findings
+
+FastQC and MultiQC showed mean Phred scores of approximately 35–36 across most read positions.
+After Trim Galore processing, quality improved slightly at the read ends, while lower quality in the first
+few bases remained (Figure 1). STAR uniquely mapped 95.96–97.01% of reads. RSeQC gene body
+coverage profiles were similar across all 20 samples, with close agreement among the five replicates per
+group (Figure 2).
+
+Total gene counts before normalization ranged from approximately 20 to 40 million per sample (Figure
+3A). DESeq2 dispersion estimates were generally higher for genes with lower mean counts (Figure 3B).
+
+
+
+
+PCA of transformed counts separated OP50 from PA14 samples along PC1 (96% of variance) and N2
+from the mutant within each condition along PC2 (3%; Figure 3C).
+
+PA14-versus-OP50 comparisons identified 7,384 upregulated and 7,029 downregulated genes in N2, and
+6,880 upregulated and 6,794 downregulated genes in the mutant (adjusted p < 0.05; Table 1).
+
+Interaction analysis identified 4,807 genes with significantly different PA14 responses between
+genotypes (adjusted p < 0.05; Figure 4). Interaction effects, defined as the mutant response
+minus the N2 response in log₂ fold change, were positive for 2,238 genes and negative for
+2,569 genes. Volcano plots show the same comparisons, with separate coloring thresholds
+specified in the caption (Figure 5). WBGene00019978 increased in both genotypes, with log₂
+fold changes of 2.10 in N2 and 0.66 in the mutant, yielding an interaction effect of −1.43
+(adjusted p = 7.32 × 10⁻³¹; Figure 6).
+
+DAVID identified 33 enriched GO and KEGG terms among all interaction-significant genes, including
+innate immune response, oocyte maturation, cell division, and RNA binding (Benjamini-adjusted p <
+0.05; Figure 7). Negative-interaction genes yielded 48 significant terms, led by innate immune response,
+membrane, and transmembrane transport. Positive-interaction genes yielded 145 significant terms, led by
+nucleus, RNA binding, and protein binding (Figure 8).
+
+Among 141 innate immune response genes with negative interactions, 133 increased in both genotypes,
+with smaller induction fold changes in the mutant; 132 increased significantly in both comparisons
+(Figure 9A). All 64 spliceosome-associated genes with positive interactions decreased significantly in
+both genotypes, with smaller decreases in the mutant (Figure 9B). Thus, both selected gene sets showed
+smaller expression changes in the mutant relative to each genotype’s OP50 baseline.
+
+Biological Interpretation
+
+These results suggest that NPR-8 influences the strength of the transcriptional response to PA14. Within
+the selected immune gene set, the npr-8 mutant retained induction of most genes, but showed smaller fold
+changes than N2. The smaller decreases in spliceosome-associated transcripts also point to altered
+regulation of genes involved in RNA processing during infection. These patterns describe the selected
+gene sets examined here.
+
+Fold changes depend on each genotype’s OP50 baseline. Comparing mutant and N2 expression separately
+under OP50 and PA14 would clarify whether the response differences arise from baseline expression,
+expression during infection, or both. The original study linked enhanced mutant survival to cuticular
+collagen regulation (Sellegounder et al., 2019), suggesting that protection involves mechanisms beyond
+induction of the immune genes highlighted here. Pathogen burden and survival measurements would help
+connect our transcriptional findings to host defence. Analysis of splice isoforms would be needed to
+assess changes in splicing itself.
