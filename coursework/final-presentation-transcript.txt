@@ -1,0 +1,348 @@
+BIOI611 final collaborative project — Tasnim Ansari, Deborah Effiong, Shinko Soma
+Text extraction from the November 30, 2026 submitted file. Figures and original formatting are not included. This is not an executable notebook.
+
+Comparison of PA14 Response in Wild-Type vs Mutant C. elegans
+Tasnim Ansari, Deborah Effiong, Shinko Soma
+BIOI611 Final Project
+
+
+We investigated how gene expression responses to PA14 differ between wild-type N2 and npr-8 mutant worms. Today, we will present the results of our reanalysis of publicly available RNA-seq data.
+
+
+
+----------------------------------------
+
+
+Background and Research Question
+Background
+NPR-8 is a neuronal G protein–coupled receptor involved in host defense in C. elegans.
+The cuticle is a protective barrier containing collagens. The original study linked improved survival in npr-8 mutants to cuticular collagen regulation.
+We reanalyzed GSE122544 to compare transcriptional responses to PA14 between wild-type N2 and npr-8(ok1439) mutants.
+Research question
+Does the npr-8 mutation alter the transcriptional response to PA14?
+Approach
+Compare PA14-versus-OP50 expression changes between genotypes using a genotype-by-condition interaction.
+
+Sellegounder et al., Science Advances, 2019, 5: eaaw4717.
+
+
+NPR-8 is a G protein–coupled receptor that functions in neurons in C. elegans. The cuticle covering the worm’s body contains collagens and acts as a protective barrier. The original study showed that loss of NPR-8 function improved survival during PA14 infection and linked this protection to cuticular collagen regulation.
+We reanalyzed publicly available RNA-seq data from this study to ask whether the npr-8 mutation alters the transcriptional response to PA14. We compared PA14-versus-OP50 expression changes within each genotype, then used interaction analysis to test whether these changes differed between genotypes.
+
+
+----------------------------------------
+
+
+Methods
+Data and experimental design
+GSE122544: 20 paired-end RNA-seq samples
+N2 and npr-8(ok1439) × OP50 and PA14; five biological replicates per group
+Processing and quality assessment
+FastQC / MultiQC → Trim Galore → FastQC / MultiQC → STAR (WBcel235)
+Assessed alignment statistics and RSeQC gene body coverage
+Used reverse-stranded gene counts for DESeq2; examined sample relationships using PCA
+Differential expression and interaction analysis
+Compared PA14 vs OP50 within each genotype
+Tested genotype × condition interactions in DESeq2
+Model: ~ genotype + condition + genotype:condition
+Significance: adjusted p < 0.05
+Functional enrichment
+DAVID GO / KEGG analysis of all significant interaction genes and positive/negative subsets
+Background: 14,987 genes with non-missing adjusted p-values for the interaction test
+Significance: Benjamini-adjusted p < 0.05
+
+
+
+We analyzed 20 paired-end RNA-seq samples across four groups: wild-type N2 and npr-8 mutants under OP50 and PA14 conditions, with five biological replicates per group.
+First, we assessed read quality using FastQC and MultiQC, trimmed the reads using Trim Galore, and reassessed quality. We then aligned the reads to the WBcel235 reference genome using STAR and examined alignment statistics and RSeQC gene body coverage. We analyzed reverse-stranded gene counts using DESeq2 and used PCA to examine sample relationships.
+Next, we compared PA14 with OP50 within each genotype and tested genotype-by-condition interactions. Significance was defined as an adjusted p-value below 0.05.
+Finally, we used DAVID for GO and KEGG enrichment analysis of all interaction-significant genes and, separately, the positive- and negative-interaction subsets.
+
+
+----------------------------------------
+
+
+Key Findings 1:
+Read Quality Before and After Trimming
+
+
+A. Before trimming
+B. After trimming
+Figure 1. Read quality before and after trimming.
+Mean per-base Phred quality scores for 40 FASTQ files from 20 paired-end RNA-seq samples, assessed using FastQC and summarized with MultiQC. (A) Before trimming. (B) After adapter and quality trimming with Trim Galore. Each line represents one FASTQ file.
+
+
+First, we assessed 40 FASTQ files from 20 paired-end RNA-seq samples using FastQC and summarized the results with MultiQC.
+The left panel shows mean per-base quality before trimming. Across most read positions, Phred scores were high, at approximately 35 to 36. However, some files showed lower quality in the first few bases.
+We then ran Trim Galore in paired-end mode for adapter removal and quality trimming. After processing, we reassessed quality using FastQC and MultiQC, as shown in the right panel.
+Overall mean quality changed little. There was a slight improvement at the read ends, but lower quality in the first few bases remained.
+
+
+
+----------------------------------------
+
+
+Key Findings 2: 
+Gene Body Coverage
+Figure 2. Gene body coverage across 20 RNA-seq samples.
+Coverage was calculated using RSeQC and plotted in R on Zaratan, retaining the original RSeQC scaling. (A) All 20 samples overlaid and colored by experimental group. (B) Five biological replicates shown separately for each group. Each curve represents one sample; the horizontal axis indicates relative gene body position from 5′ to 3′.
+A.
+B.
+
+
+
+
+Next, we assessed quality after alignment. STAR uniquely mapped approximately 96 to 97 percent of reads to the WBcel235 reference genome.
+We then calculated gene body coverage using RSeQC and plotted the results in R on Zaratan, retaining the original RSeQC scaling.
+The horizontal axis shows relative position along the gene body, from the five-prime to the three-prime end. The vertical axis shows scaled coverage, and each curve represents one sample.
+Panel A shows all 20 samples, while panel B shows the five replicates within each group. The profiles were similar, with higher coverage in the central region and lower coverage toward both ends. Replicates within each group closely overlapped, and no sample showed a markedly different coverage profile.
+
+
+----------------------------------------
+
+
+Key Findings 3: 
+DESeq2 Diagnostics and Sample Relationships
+
+
+
+A. Total Gene Counts per Sample
+B. DESeq2 Dispersion Estimates
+C. Principal Component Analysis
+Figure 3. Count data overview, dispersion estimates, and sample relationships.
+(A) Total gene counts for each of the 20 samples before normalization. (B) DESeq2 dispersion estimates: gene-wise estimates (black), fitted trend (red), and final estimates (blue). (C) PCA of transformed count data, with samples colored by experimental group. PC1 and PC2 explain 96% and 3% of the variance, respectively.
+
+
+Next, we examined the gene counts and DESeq2 diagnostic plots.
+On the left are the total gene counts for each sample before normalization. These ranged from approximately 20 to 40 million. To account for these differences, we normalized the counts using DESeq2 rather than comparing raw counts directly.
+The middle panel shows the dispersion estimates. Black points represent gene-wise estimates, the red curve shows the trend across mean counts, and blue points represent the final estimates. DESeq2 shares information across genes to estimate the variability used in differential expression testing.
+On the right is a PCA based on transformed count data. PC1 explained 96% of the variance and clearly separated OP50 from PA14 samples. PC2 explained 3% and separated wild-type from mutant samples within each condition. Thus, the main variation corresponded to the bacterial condition, with additional variation associated with genotype. We then used interaction analysis to test whether individual genes responded differently between genotypes.
+
+
+
+----------------------------------------
+
+
+
+Key Findings 4: 
+PA14 Responses Within Each Genotype
+
+Table 1. Differentially expressed genes under PA14 relative to OP50 within each genotype. Genes were identified using DESeq2 with an adjusted p-value < 0.05 and five biological replicates per group. Upregulated and downregulated genes have positive and negative log₂ fold changes, respectively, relative to each genotype’s OP50 baseline. No additional fold-change cutoff was applied.
+
+
+	Genotype	Comparison	Upregulated (log2FC > 0)	Downregulated (log2FC < 0)
+	Wild-type N2	N2_PA14 vs. N2_OP50	7384	7029
+	npr-8 mutant	npr8_PA14 vs. npr8_OP50	6880	6794
+
+
+
+First, we compared PA14 with OP50 within each genotype using DESeq2, with an adjusted p-value cutoff of 0.05.
+In wild-type N2, 7,384 genes were upregulated and 7,029 were downregulated. In the mutant, 6,880 genes were upregulated and 6,794 were downregulated.
+Both genotypes showed extensive transcriptional responses to PA14. However, comparing these gene counts alone does not test whether the responses differ between genotypes. We therefore performed an interaction analysis.
+
+
+
+
+----------------------------------------
+
+
+Key Findings 5-1: 
+Genotype Differences in PA14 Responses
+
+
+
+Figure 4. MA plots of genotype-specific PA14 responses and interaction effects. (A) N2: PA14 versus OP50. (B) npr-8 mutant: PA14 versus OP50. (C) Interaction: mutant response minus N2 response. Each point represents one gene. The horizontal axis shows the mean normalized count; the vertical axis shows the log₂ fold change in A and B and the difference in log₂ fold changes in C. Blue points indicate adjusted p < 0.05. Triangles mark values outside the displayed vertical range.
+
+A.
+B.
+C.
+
+
+Next, we used DESeq2 interaction analysis to test whether PA14 responses differed between genotypes.
+The left and middle panels show PA14-versus-OP50 expression changes in wild-type N2 and the mutant, respectively. The horizontal axis shows mean normalized counts, and the vertical axis shows log₂ fold change. Blue points indicate genes with an adjusted p-value below 0.05.
+The right panel shows the interaction effect, calculated as the mutant response minus the N2 response. We identified 4,807 genes with significantly different PA14 responses. Of these, 2,238 had positive interactions and 2,569 had negative interactions.
+A positive interaction means that the mutant’s log₂ fold change is higher than N2’s; a negative interaction means it is lower. The interaction sign alone does not indicate whether a gene is upregulated or downregulated.
+
+
+----------------------------------------
+
+
+Key Findings 5-2: 
+Volcano Plots of PA14 Responses
+
+
+
+Figure 5. Volcano plots of genotype-specific PA14 responses and interaction effects. (A) N2: PA14 versus OP50. (B) npr-8 mutant: PA14 versus OP50. (C) Interaction: mutant response minus N2 response. Each point represents one gene. The horizontal axis shows log₂ fold change in A and B and the difference in log₂ fold changes in C. The vertical axis shows −log₁₀(unadjusted p-value). Orange points meet both plotting thresholds (p < 10⁻⁵ and |effect| > 1); blue and green points meet only the p-value or effect-size threshold, respectively; gray points meet neither. Dashed lines indicate these thresholds. Vertical-axis ranges differ between panels. Zero p-values were replaced with a small positive value for display only.
+
+*Plotting thresholds differ from the adjusted p-value < 0.05 criterion used to identify the 4,807 significant interaction genes.
+A.
+B.
+C.
+
+
+The same results are also shown as volcano plots. Next, let’s look at a specific gene to illustrate the difference in responses.
+
+
+
+----------------------------------------
+
+
+Key Findings 5-3: 
+An Example of a Significant Interaction
+
+Figure 6. WBGene00019978 illustrates a significant genotype-by-condition interaction. Each point represents one biological replicate (n = 5 per group). DESeq2-normalized counts are shown on a logarithmic scale with an offset of 0.5. Expression increased under PA14 relative to OP50 in both N2 and the npr-8 mutant, but the induction fold change was smaller in the mutant. The interaction log₂ fold change, calculated as the mutant response minus the N2 response, was −1.43 (adjusted p = 7.32 × 10⁻³¹).
+
+N2 log₂FC = 2.10;
+mutant log₂FC = 0.66
+Interaction log₂FC = −1.43
+*See the appendix for the DESeq2 code used to test the interaction.
+
+
+Here is one example of a gene with a significant interaction: WBGene00019978. Each point represents one sample, and the vertical axis shows normalized counts on a logarithmic scale.
+Expression increased under PA14 in both genotypes. However, the induction fold change relative to each genotype’s OP50 baseline was smaller in the mutant.
+The log₂ fold change was 2.10 in N2 and 0.66 in the mutant, giving an interaction effect of minus 1.43.
+This example shows that an interaction can capture differences in response magnitude even when both genotypes respond in the same direction.
+
+----------------------------------------
+
+
+Key Findings 6-1: 
+Functional Enrichment of Interaction Genes
+
+Figure 7. Functional enrichment of genes with significant genotype-by-condition interactions. DAVID analysis was performed using 4,807 interaction-significant genes and a background of 14,987 genes with non-missing interaction adjusted p-values. Of the 33 significantly enriched GO and KEGG terms (Benjamini-adjusted p < 0.05), the top 20 are shown, ranked by adjusted p-value. Bar lengths represent −log₁₀(Benjamini-adjusted p-value), and colors indicate GO Biological Process, Cellular Component, Molecular Function, or KEGG pathways. Genes with positive and negative interaction effects were analyzed together.
+
+33 enriched terms
+ (Benjamini-adjusted p < 0.05)
+
+
+Next, we examined which functions were overrepresented among genes with different PA14 responses.
+
+We used DAVID for GO and KEGG enrichment analysis of the 4,807 interaction-significant genes. The background included 14,987 genes with non-missing adjusted p-values for the interaction test.
+
+We identified 33 significantly enriched terms using a Benjamini-adjusted p-value cutoff of 0.05. The figure shows the top 20 terms, including innate immune response, oocyte maturation, cell division, and RNA binding.
+
+This analysis combined genes with positive and negative interactions. We therefore analyzed these two subsets separately next.
+
+
+
+----------------------------------------
+
+
+
+
+Key Findings 6-2: 
+Functional Enrichment by Interaction Direction
+B. Positive Interactions
+A. Negative Interactions
+Negative: 2,569 genes; 
+48 enriched terms
+Innate immune response
+Membrane
+Transmembrane transport
+Positive: 2,238 genes; 
+145 enriched terms
+Nucleus
+RNA binding
+Protein binding
+Figure 8. Functional enrichment of genes with negative and positive interaction effects. DAVID analysis was performed separately for (A) 2,569 genes with negative interactions and (B) 2,238 genes with positive interactions, using a background of 14,987 genes with non-missing interaction adjusted p-values. Negative and positive interactions indicate smaller and larger PA14-response log₂ fold changes in the mutant than in N2, respectively. Enrichment analysis identified 48 significant terms in A and 145 in B (Benjamini-adjusted p < 0.05). The top 20 terms per gene set are shown. Bar lengths represent −log₁₀(Benjamini-adjusted p-value), and colors indicate GO or KEGG categories.
+
+
+Next, we separated genes with significant interactions into negative and positive groups and performed DAVID analysis using the same background genes and significance threshold.
+On the left, the 2,569 genes with negative interactions yielded 48 significantly enriched terms. The top three were innate immune response, membrane, and transmembrane transport.
+On the right, the 2,238 genes with positive interactions yielded 145 significantly enriched terms. The top three were nucleus, RNA binding, and protein binding.
+Here, positive and negative refer to the difference between the mutant and N2 responses; they do not directly indicate increased or decreased expression. Therefore, we next examined the expression changes in genes associated with innate immune response and the spliceosome.
+
+
+
+----------------------------------------
+
+
+
+
+Key Findings 6-3:
+PA14 Responses in Selected Gene Sets
+A. Innate immune response
+B. Spliceosome
+133 of 141 genes increased in both genotypes, with smaller induction fold changes in the mutant.
+All 64 genes decreased significantly in both genotypes, with smaller decreases in the mutant.
+Figure 9. PA14-response patterns in two selected gene sets. Each point represents one gene. Log₂ fold changes for PA14 versus OP50 in N2 (horizontal axis) and the npr-8 mutant (vertical axis) are shown for (A) 141 innate immune response genes with significant negative interactions and (B) 64 spliceosome-associated genes with significant positive interactions. Dashed lines indicate equal responses (y = x). Both panels use the same axis ranges. In A, 133 genes increased in both genotypes, with smaller induction fold changes in the mutant. In B, all 64 genes decreased significantly in both genotypes, with smaller decreases in the mutant.
+
+
+Next, we compared PA14 responses in genes associated with innate immunity and the spliceosome. Each point represents one gene. The horizontal axis shows the PA14-versus-OP50 log₂ fold change in N2, and the vertical axis shows the corresponding change in the mutant. The dashed line indicates equal responses.
+The left panel shows 141 innate immune response genes with negative interactions. Of these, 133 increased in both genotypes, with smaller induction fold changes in the mutant. Among these 133 genes, 132 increased significantly in both genotypes.
+
+The right panel shows 64 spliceosome-associated genes with positive interactions. All decreased significantly in both genotypes, but the decreases were smaller in the mutant. Both panels use the same axis ranges, so the points on the right cluster near the origin.
+
+In these two selected gene sets, both increases and decreases relative to each genotype’s OP50 baseline were smaller in the mutant. However, these findings alone do not establish changes in immune or splicing function.
+
+
+----------------------------------------
+
+
+Summary: What Did We Find?
+PA14 responses differed between genotypes.
+4,807 genes showed significant genotype-by-condition interactions.
+Most selected immune genes retained induction.
+133 of 141 genes increased in both genotypes, with smaller induction fold changes in the mutant.
+Selected spliceosome-associated genes showed smaller decreases.
+All 64 genes decreased significantly in both genotypes, with smaller decreases in the mutant.
+
+
+
+To summarize, 4,807 genes showed significantly different transcriptional responses to PA14 between genotypes.
+
+Most selected innate immune response genes were still induced in the mutant, but their induction fold changes were smaller than in N2.
+
+All 64 selected spliceosome-associated genes decreased significantly in both genotypes, but the decreases were smaller in the mutant.
+
+
+
+----------------------------------------
+
+
+Interpretation and Next Steps
+Loss of NPR-8 function is associated with altered PA14 responses.
+The selected gene sets showed smaller expression changes in the mutant relative to each genotype’s OP50 baseline.
+Smaller immune-gene responses do not necessarily indicate weaker host defense.　
+The original study reported collagen-mediated protection and lower intestinal bacterial loads in the mutant. Lower bacterial burden may contribute to smaller immune-gene responses, but this causal link remains untested.
+Connect transcriptional changes to biological function.
+Measure bacterial burden and gene expression together, relate them to survival, and analyze splice isoforms.
+Sellegounder et al., 2019
+
+
+Our results suggest that loss of NPR-8 function is associated with altered transcriptional responses to PA14. In the two selected gene sets, expression changes relative to each genotype’s OP50 baseline were smaller in the mutant.
+However, smaller immune-gene responses do not necessarily indicate weaker host defense. As introduced at the beginning, the cuticle also acts as a protective barrier. The original study linked improved mutant survival to collagen regulation and reported lower intestinal bacterial loads. This lower bacterial burden may contribute to the smaller immune-gene responses observed here, but our analysis did not test this causal link.
+To connect these transcriptional findings to biological function, future studies could measure bacterial burden and gene expression together and examine their relationship with survival. Splice isoform analysis would also be needed to assess changes in splicing itself.
+
+----------------------------------------
+
+
+References
+Sellegounder, D., Liu, Y., Wibisono, P., Chen, C.-H., Leap, D., & Sun, J. (2019). Neuronal GPCR NPR-8 regulates C. elegans defense against pathogen infection. Science Advances, 5(11), eaaw4717.
+
+
+
+
+
+----------------------------------------
+
+
+Appendix — DESeq2 Interaction Test 
+dds_interaction <- DESeqDataSetFromMatrix(
+    countData = merged_df,
+    colData = coldata_interaction,
+    design = ~ genotype + condition + genotype:condition
+)
+dds_interaction <- DESeq(dds_interaction)
+
+res_interaction <- results(
+    dds_interaction,
+    name = "genotypenpr8.conditionPA14",
+    alpha = 0.05
+)
+
+
+
+
+
+----------------------------------------
